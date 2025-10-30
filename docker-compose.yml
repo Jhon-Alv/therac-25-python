@@ -1,0 +1,13 @@
+services:
+  
+  app:
+    build: .
+    image: therac-simulador-seguro
+    stdin_open: true 
+    tty: true
+
+  test:
+    build: .
+    image: therac-simulador-seguro
+    
+    command: python -m pytest -v -s
