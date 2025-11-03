@@ -20,6 +20,14 @@ En este simulador, el bug es imposible gracias a un diseño defensivo:
 
 Esto elimina la ventana de peligro de 8 segundos por completo.
 
+## Registro de Eventos (Base de Datos)
+
+Este proyecto ahora incluye una base de datos **SQLite** que registra cada intento de validación y disparo.
+
+* **¿Dónde se guarda?** Los logs se almacenan en un archivo `logs.db`.
+* **Persistencia con Docker:** Gracias a la configuración de `docker-compose.yml`, los logs se guardan en una carpeta llamada `project_logs` **en tu laptop**, fuera del contenedor.
+* Puedes inspeccionar el archivo `project_logs/logs.db` con cualquier visor de SQLite (como [DB Browser for SQLite](https://sqlitebrowser.org/)) para ver el historial de todos los eventos o instalando una extension de Visual Studio Code como SQLite Viewer.
+
 ## Estructura del Proyecto
 
 * `simulador_logica.py`: El "cerebro" de la máquina. Contiene la clase `TheracMaquinaSegura`.

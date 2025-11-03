@@ -5,9 +5,13 @@ services:
     image: therac-simulador-seguro
     stdin_open: true 
     tty: true
+    volumes:
+      - ./project_logs:/app/logs
 
   test:
     build: .
     image: therac-simulador-seguro
     
     command: python -m pytest -v -s
+    volumes:
+      - ./project_logs:/app/logs
